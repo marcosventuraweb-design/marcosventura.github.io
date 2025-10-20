@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Marcos Ventura Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{margin:0;font-family:Georgia;background:#fdf6e3;color:#3e2723}
+    header{text-align:center;padding:2rem 1rem;background:#fff3e0}
+    .hero-img{max-width:100%;border-radius:8px}
+    h1{color:#bf360c}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem}
+    nav button{background:#ff6f00;color:#fff;border:none;padding:.75rem 1.5rem;border-radius:4px;cursor:pointer;font-weight:bold}
+    nav button:hover{background:#e65100}
+    section{padding:2rem 1rem;max-width:800px;margin:auto}
+    .gallery{display:flex;flex-wrap:wrap;gap:1rem}
+    .gallery img{width:150px;border-radius:4px;cursor:pointer}
+    #preview img,#preview video{max-width:100%;margin-top:1rem;border-radius:8px}
+    a{color:#d84315}
+  </style>
+</head>
+<body>
+<header>
+  <img src="https://raw.githubusercontent.com/marcosventuraweb-design/marcosventuraweb-design.github.io/main/capa-001.jpg" class="hero-img" alt="Capa">
+  <h1>Marcos Ventura Studio</h1>
+  <nav>
+    <button onclick="toggleLang()">🌐 EN/PT</button>
+    <button onclick="scrollTo('sobre')"><span class="lang" data-pt="Sobre" data-en="About">Sobre</span></button>
+    <button onclick="scrollTo('nicolai')"><span class="lang" data-pt="Nicolai Jack" data-en="Nicolai Jack">Nicolai Jack</span></button>
+    <button onclick="uploadImage()"><span class="lang" data-pt="Postar Imagem" data-en="Upload Image">Postar Imagem</span></button>
+    <button onclick="uploadVideo()"><span class="lang" data-pt="Postar Vídeo" data-en="Upload Video">Postar Vídeo</span></button>
+    <button onclick="scrollTo('contato')"><span class="lang" data-pt="Contato" data-en="Contact">Contato</span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="sobre">
+    <h2><span class="lang" data-pt="Quem é Marcos Ventura?" data-en="Who is Marcos Ventura?">Quem é Marcos Ventura?</span></h2>
+    <p class="lang" data-pt="Marcos Ventura fez um trabalho com amigos artistas de outras partes do mundo para uma revista chamada DECKARD..."
+       data-en="Marcos Ventura worked with artists worldwide on a comic magazine called DECKARD...">Marcos Ventura fez um trabalho com amigos artistas de outras partes do mundo para uma revista chamada DECKARD...</p>
+  </section>
+
+  <section id="nicolai">
+    <h2><span class="lang" data-pt="Quem é Nicolai Jack?" data-en="Who is Nicolai Jack?">Quem é Nicolai Jack?</span></h2>
+    <p class="lang" data-pt="Numa viagem ao Japão seus pais são mortos em um acidente..."
+       data-en="During a trip to Japan, his parents are killed in an accident...">Numa viagem ao Japão seus pais são mortos em um acidente...</p>
+  </section>
+
+  <section id="galeria">
+    <h2><span class="lang" data-pt="Galeria" data-en="Gallery">Galeria</span></h2>
+    <div class="gallery">
+      <img src="https://raw.githubusercontent.com/marcosventuraweb-design/marcosventuraweb-design.github.io/main/robo-futurista-04.jpg" alt="AVN Unit 04">
+      <img src="https://raw.githubusercontent.com/marcosventuraweb-design/marcosventuraweb-design.github.io/main/Nicolai-Jack-Wolf.png" alt="Wolf Armour">
+      <img src="https://raw.githubusercontent.com/marcosventuraweb-design/marcosventuraweb-design.github.io/main/Kyro-Kunoiche-e-legião-02.png" alt="Kyrio & Legion">
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2><span class="lang" data-pt="Blog" data-en="Blog">Blog</span></h2>
+    <article>
+      <h3>20 out 2025 – Lançamento do site</h3>
+      <p>O novo portal traz arte, tecnologia e quadrinhos em um só lugar.</p>
+    </article>
+  </section>
+
+  <section id="contato">
+    <h2><span class="lang" data-pt="Contato" data-en="Contact">Contato</span></h2>
+    <form action="https://formspree.io/f/marcosventuraweb@gmail.com" method="POST">
+      <input type="text" name="nome" placeholder="Nome" required><br>
+      <input type="email" name="email" placeholder="E-mail" required><br>
+      <textarea name="mensagem" placeholder="Mensagem" required></textarea><br>
+      <button type="submit"><span class="lang" data-pt="Enviar" data-en="Send">Enviar</span></button>
+    </form>
+    <p>WhatsApp: +55 27 98802-0510</p>
+  </section>
+</main>
+
+<input type="file" id="imgInput" accept="image/*" style="display:none" onchange="preview('img')">
+<input type="file" id="vidInput" accept="video/*" style="display:none" onchange="preview('vid')">
+<div id="preview"></div>
+
+<script>
+function toggleLang(){
+  const lang=document.documentElement.lang;
+  document.documentElement.lang=lang==='pt'?'en':'pt';
+  document.querySelectorAll('.lang').forEach(el=>{
+    const key=document.documentElement.lang;
+    el.textContent=el.getAttribute('data-'+key);
+  });
+}
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function uploadImage(){document.getElementById('imgInput').click();}
+function uploadVideo(){document.getElementById('vidInput').click();}
+function preview(type){
+  const file=(type==='img'?document.getElementById('imgInput'):document.getElementById('vidInput')).files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const box=document.getElementById('preview');
+    box.innerHTML='';
+    if(type==='img'){
+      const img=document.createElement('img');img.src=e.target.result;box.appendChild(img);
+    }else{
+      const v=document.createElement('video');v.src=e.target.result;v.controls=true;box.appendChild(v);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
